@@ -6,6 +6,7 @@ Made-up identities only. No domains, IDs or passwords are stored here.
 
 | Account | Type | Role | Notes |
 | --- | --- | --- | --- |
+| Efrain Alvarez (personal account) | Tenant creator, billing owner | Billing Administrator (Global Administrator removed, see decision 0007) | Owns the Azure subscription and billing |
 | labadmin | Cloud-only admin | Global Administrator (moves to PIM-eligible in Phase 3) | Daily admin work |
 | ops-recovery-01 | Emergency access | Global Administrator, permanent | Excluded from Conditional Access |
 | ops-recovery-02 | Emergency access | Global Administrator, permanent | Excluded from Conditional Access |

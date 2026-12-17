@@ -177,6 +177,31 @@ $dataLines
     $lines | Out-File $reportPath -Encoding utf8
     Write-AgentLog -Action 'write-report' -Result 'ok' -Detail "reports/access-review-$stamp.md"
 
+    # 8. Console summary, so results are visible without opening the report.
+    Write-Host ''
+    Write-Host "Access review: Entra admin roles ($stamp)" -ForegroundColor White
+    Write-Host ('-' * 50) -ForegroundColor DarkGray
+    $assignments | Sort-Object Role, Principal |
+        Format-Table @{ Label = 'Role'; Expression = { $_.Role } },
+                     @{ Label = 'Assigned to'; Expression = { $_.Principal } },
+                     @{ Label = 'Type'; Expression = { $_.PrincipalType } } -AutoSize |
+        Out-String | Write-Host
+    $gaColor = 'Green'
+    if ($globalAdmins.Count -gt $MaxGlobalAdmins) { $gaColor = 'Yellow' }
+    Write-Host ("Global Administrators: {0} (limit {1})" -f $globalAdmins.Count, $MaxGlobalAdmins) -ForegroundColor $gaColor
+    Write-Host ''
+    if ($findings.Count -eq 0) {
+        Write-Host 'Findings: none' -ForegroundColor Green
+    } else {
+        Write-Host "Findings: $($findings.Count)" -ForegroundColor Yellow
+        foreach ($f in $findings) { Write-Host "  - $f" -ForegroundColor Yellow }
+    }
+    if ($aiSummary) {
+        Write-Host ''
+        Write-Host 'AI summary (unverified, for human review):' -ForegroundColor Magenta
+        Write-Host $aiSummary
+    }
+    Write-Host ''
     Write-Host "Report: $reportPath" -ForegroundColor Green
     Write-Host "Log:    $logPath" -ForegroundColor Cyan
 }

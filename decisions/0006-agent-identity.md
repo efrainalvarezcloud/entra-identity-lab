@@ -1,6 +1,6 @@
 # 0006 AI agent identity
 
-Status: First run complete. Name lookup fix in progress.
+Status: Working. First access review produced.
 
 Problem: The lab's AI agent needs its own identity. It must not borrow a person's account, must have the least access that works, and must have a named human responsible for it.
 Options considered:
@@ -15,7 +15,7 @@ Choice: App registration "agent-access-review-helper".
   - Config (client ID, tenant ID, thumbprint) lives in agent/agent.config.json, which Git ignores.
   - Sign-in log access (AuditLog.Read.All) is deferred until the agent needs it and the tenant has P1 or P2.
 What broke: The first successful run read all 6 role assignments, but every name came back blank. RoleManagement.Read.Directory shows that a user holds a role, not who the user is. The blank names also caused a false finding ("'' holds 6 roles"), a bug in the agent's grouping logic.
-Fix: Added User.ReadBasic.All, the narrowest permission that exposes display names (basic profile fields only, not full profiles). If that still returns no names, the next step is User.Read.All, with the reason recorded. Fixed the grouping bug, and the agent now reports unreadable names as a finding instead of hiding them.
+Fix: Added User.ReadBasic.All, the narrowest permission that exposes display names (basic profile fields only, not full profiles). It worked, so the broader User.Read.All was never needed. Fixed the grouping bug, and the agent now reports unreadable names as a finding instead of hiding them.
 Rollback: Delete the app registration, which also removes its service principal and consent. Remove the certificate from the Windows certificate store.
-Result: Agent signs in with its certificate (AppOnly), passes its permission self-check, reads role assignments and logs every step.
+Result: Agent signs in with its certificate (AppOnly), passes its permission self-check with exactly two read-only permissions, names all 6 role holders, and logs every step. Its first review flagged 4 Global Administrators against a lab limit of 3. The fourth is the personal account that created the tenant (see 0007).
 Lesson: Least privilege is found by testing. The first permission set was too narrow to do the job, and the failure was visible in the output, not silent.

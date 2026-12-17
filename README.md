@@ -25,12 +25,12 @@ flowchart LR
 
 | Phase | Topic | Status |
 | --- | --- | --- |
-| 1 | Entra basics: users, groups, break-glass, MFA | In progress |
-| 2 | Conditional Access (report-only first) | Not started |
+| 1 | Entra basics: users, groups, break-glass, MFA | Done |
+| 2 | Conditional Access (report-only first) | Planned (see docs/phase-2-ca-plan.md); waiting on P2 trial |
 | 3 | Privileged Identity Management | Not started |
 | 4 | Intune device compliance (optional) | Not started |
-| 5 | AI agent with its own governed identity | Not started |
-| 6 | Export configuration with Microsoft Graph PowerShell | Not started |
+| 5 | AI agent with its own governed identity | In progress: identity, guardrails and first review done; AI summary next |
+| 6 | Export configuration with Microsoft Graph PowerShell | Started: inventory export script |
 
 ## Repo layout
 
