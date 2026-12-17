@@ -8,7 +8,7 @@ Made-up identities only. No domains, IDs or passwords are stored here.
 | --- | --- | --- | --- |
 | labadmin | Cloud-only admin | Global Administrator (moves to PIM-eligible in Phase 3) | Daily admin work |
 | ops-recovery-01 | Emergency access | Global Administrator, permanent | Excluded from Conditional Access |
-| ops-recovery-02 | Emergency access | Global Administrator, permanent | Not created yet |
+| ops-recovery-02 | Emergency access | Global Administrator, permanent | Excluded from Conditional Access |
 
 ## Test users
 
