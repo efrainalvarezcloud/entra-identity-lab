@@ -37,6 +37,7 @@ flowchart LR
 | Folder | What's in it |
 | --- | --- |
 | `decisions/` | One short record per decision: problem, choice, what broke, rollback, result |
+| `docs/` | Lab inventory: accounts, test users, groups and roles |
 | `policies/` | Redacted Conditional Access and PIM exports (JSON) |
 | `runbooks/` | Step-by-step procedures (break-glass use, PIM activation, agent kill switch) |
 | `scripts/` | Graph PowerShell export scripts and the pre-push redaction check |

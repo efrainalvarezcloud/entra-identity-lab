@@ -1,0 +1,23 @@
+# Secrets and certificates
+.env
+*.env
+secrets/
+*.pfx
+*.pem
+*.key
+*.p12
+
+# CSV files hold user lists and initial passwords. Never commit them.
+*.csv
+
+# Raw exports before redaction (redacted copies go in policies/)
+raw/
+*.raw.json
+
+# Python
+__pycache__/
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db

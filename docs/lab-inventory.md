@@ -1,0 +1,35 @@
+# Lab inventory
+
+Made-up identities only. No domains, IDs or passwords are stored here.
+
+## Accounts
+
+| Account | Type | Role | Notes |
+| --- | --- | --- | --- |
+| labadmin | Cloud-only admin | Global Administrator (moves to PIM-eligible in Phase 3) | Daily admin work |
+| ops-recovery-01 | Emergency access | Global Administrator, permanent | Excluded from Conditional Access |
+| ops-recovery-02 | Emergency access | Global Administrator, permanent | Not created yet |
+
+## Test users
+
+| User | Job title | Department | Planned role or purpose |
+| --- | --- | --- | --- |
+| Jordan Reyes | IT Helpdesk Technician | IT | Helpdesk Administrator |
+| Priya Shah | Systems Administrator | IT | User Administrator |
+| Marcus Lee | IT Manager | IT | PIM approver (Phase 3) |
+| Dana Brooks | HR Manager | HR | Conditional Access pilot |
+| Luis Ortega | HR Specialist | HR | Standard user |
+| Kayla Nguyen | Sales Director | Sales | Conditional Access pilot |
+| Omar Haddad | Account Executive | Sales | Standard user |
+| Erin Walsh | Sales Associate | Sales | Standard user |
+
+## Groups
+
+| Group | Members | Purpose |
+| --- | --- | --- |
+| SG-IT | Jordan, Priya, Marcus | IT staff |
+| SG-HR | Dana, Luis | HR staff |
+| SG-Sales | Kayla, Omar, Erin | Sales staff |
+| SG-Lab-Admins | labadmin | Target for admin-only policies |
+| SG-BreakGlass | ops-recovery-01, ops-recovery-02 | Excluded from every Conditional Access policy |
+| SG-CA-Pilot | Dana, Kayla | First target for each new policy |
