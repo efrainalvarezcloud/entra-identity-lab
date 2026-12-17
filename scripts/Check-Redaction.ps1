@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Scans the repo for things that must not be published: GUIDs (tenant, object
+  Scans the files Git tracks for things that must not be published: GUIDs (tenant, object
   and app IDs), .onmicrosoft.com domains, email addresses, and common secret
   patterns. Run it before every push. Exit code 1 means something was found.
 
@@ -22,8 +22,17 @@ $patterns = [ordered]@{
 # Placeholders that are allowed
 $allowed = '<TENANT_ID>|<OBJECT_ID>|<APP_ID>|contoso-lab|example\.com'
 
-$files = Get-ChildItem -Path $root -Recurse -File |
-    Where-Object { $_.FullName -notmatch '\\\.git\\' -and $_.Name -ne 'Check-Redaction.ps1' }
+# Scan only files Git tracks. Ignored files (raw\, *.csv, secrets) never leave
+# this PC, so flagging them would only be noise.
+$tracked = git -C $root ls-files
+if ($LASTEXITCODE -ne 0) {
+    Write-Host 'Could not list tracked files. Is this a Git repository?' -ForegroundColor Red
+    exit 1
+}
+$files = $tracked |
+    Where-Object { $_ -notmatch '(^|/)Check-Redaction\.ps1$' } |
+    ForEach-Object { Get-Item -LiteralPath (Join-Path $root $_) -ErrorAction SilentlyContinue } |
+    Where-Object { $_ }
 
 $found = 0
 foreach ($file in $files) {
