@@ -17,6 +17,7 @@ $patterns = [ordered]@{
     'Client secret or password'       = '(?i)(client_?secret|password|pwd)\s*[:=]\s*\S+'
     'Private key block'               = '-----BEGIN [A-Z ]*PRIVATE KEY-----'
     'Bearer token'                    = '(?i)bearer\s+[A-Za-z0-9\-_\.]{20,}'
+    'Certificate thumbprint'          = '(?i)thumbprint\W{0,5}[0-9a-f]{40}\b'
 }
 
 # Placeholders that are allowed

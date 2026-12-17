@@ -1,0 +1,10 @@
+{
+  "TenantId": "<TENANT_ID>",
+  "ClientId": "<APP_ID>",
+  "CertificateThumbprint": "<THUMBPRINT>",
+  "AI": {
+    "Endpoint": "",
+    "Model": "",
+    "ApiKeyEnvVar": "AGENT_AI_API_KEY"
+  }
+}

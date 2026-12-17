@@ -1,9 +1,34 @@
-# AI agent (Phase 5)
+# AI agent: access review helper (Phase 5)
 
-A small read-only "access review helper" with its own Entra identity.
+A small agent with its own Entra identity. It reads who holds admin roles, applies simple rules, optionally asks an AI model for a plain-English summary, and writes a report for a human to act on. It never changes the tenant.
 
-Planned contents:
-- Agent code
-- Permission list (read-only Microsoft Graph permissions only)
-- Sponsor note: who owns the agent and how often it's reviewed
-- Sample action log with identifiers redacted
+See [SPONSOR.md](SPONSOR.md) for ownership, review cadence and kill switch, and [decisions/0006](../decisions/0006-agent-identity.md) for the design choices.
+
+## Files
+
+| File | Committed? | What it is |
+| --- | --- | --- |
+| `Invoke-AccessReviewAgent.ps1` | Yes | The agent |
+| `agent.config.example.json` | Yes | Config template with placeholders |
+| `agent.config.json` | No (ignored) | Your real client ID, tenant ID and thumbprint |
+| `logs/` | No (ignored) | One JSON line per agent action |
+| `reports/` | Yes, after review | Access review reports, display names only |
+
+## Run it
+
+```powershell
+Copy-Item agent\agent.config.example.json agent\agent.config.json
+notepad agent\agent.config.json   # fill in TenantId, ClientId, CertificateThumbprint
+powershell -ExecutionPolicy Bypass -File .\agent\Invoke-AccessReviewAgent.ps1
+```
+
+## Governance built in
+
+| Control | How |
+| --- | --- |
+| Own identity | App registration with a certificate; no user account, no client secret |
+| Least privilege | Two read-only Graph permissions, checked at runtime. The agent refuses to run if it holds more |
+| Data minimization | Only display names and role names are sent to the optional AI model |
+| Prompt-injection awareness | Names are treated as data. The agent has no write permissions, so injected text can only affect the report wording, never the tenant |
+| Logging | Every action goes to `logs/actions-<date>.jsonl`, and can be matched against Entra's service principal sign-in logs |
+| Human in the loop | The agent recommends; a person decides |

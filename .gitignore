@@ -6,9 +6,14 @@ secrets/
 *.pem
 *.key
 *.p12
+*.cer
 
 # CSV files hold user lists and initial passwords. Never commit them.
 *.csv
+
+# Agent config: client ID, tenant ID, certificate thumbprint
+agent/agent.config.json
+agent/logs/
 
 # Raw exports before redaction (redacted copies go in policies/)
 raw/
