@@ -28,7 +28,8 @@ $ErrorActionPreference = 'Stop'
 $AgentName          = 'agent-access-review-helper'
 # Least privilege: role assignments, plus basic user profiles so names can be shown.
 $AllowedPermissions = @('RoleManagement.Read.Directory', 'User.ReadBasic.All')
-$MaxGlobalAdmins    = 3    # Lab policy: labadmin and the 2 break-glass accounts only.
+$MaxStandingGlobalAdmins = 2   # Lab policy: only the 2 break-glass accounts hold Global Admin permanently.
+                               # Everyone else must be eligible through PIM and activate when needed.
 
 $agentDir   = $PSScriptRoot
 $configPath = Join-Path $agentDir 'agent.config.json'
@@ -81,43 +82,94 @@ try {
     }
     Write-AgentLog -Action 'permission-check' -Result 'ok' -Detail ($granted -join ', ')
 
-    # 4. Read role definitions and active role assignments (read-only).
+    # 4. Read role definitions, active assignments and PIM eligibility (all read-only).
     $roleNames = @{}
     Get-MgRoleManagementDirectoryRoleDefinition -All | ForEach-Object { $roleNames[$_.Id] = $_.DisplayName }
+
+    $nameCache  = @{}
     $unreadable = 0
-    $assignments = foreach ($a in Get-MgRoleManagementDirectoryRoleAssignment -All -ExpandProperty 'principal') {
-        $type = ([string]$a.Principal.AdditionalProperties['@odata.type']) -replace '^#microsoft\.graph\.', ''
-        $name = [string]$a.Principal.AdditionalProperties['displayName']
-        if (-not $name -and $type -eq 'user') {
-            # The expanded principal can come back without a name. Look it up directly.
-            try { $name = (Get-MgUser -UserId $a.PrincipalId -Property 'displayName').DisplayName } catch { $name = '' }
+    function Resolve-Principal {
+        param($Item)
+        $type = ''
+        $name = ''
+        if ($Item.Principal) {
+            $type = ([string]$Item.Principal.AdditionalProperties['@odata.type']) -replace '^#microsoft\.graph\.', ''
+            $name = [string]$Item.Principal.AdditionalProperties['displayName']
         }
-        if (-not $name) { $name = '(name not readable)'; $unreadable++ }
+        if (-not $name) {
+            if ($nameCache.ContainsKey($Item.PrincipalId)) {
+                $name = $nameCache[$Item.PrincipalId]
+            } else {
+                try {
+                    $name = (Get-MgUser -UserId $Item.PrincipalId -Property 'displayName').DisplayName
+                    if (-not $type) { $type = 'user' }
+                } catch { $name = '' }
+                $nameCache[$Item.PrincipalId] = $name
+            }
+        }
+        if (-not $type) { $type = 'unknown' }
+        if (-not $name) { $name = '(name not readable)'; $script:unreadable++ }
+        [pscustomobject]@{ Name = $name; Type = $type }
+    }
+
+    # Active = permanent assignments plus PIM activations currently in effect.
+    try   { $activeRaw = Get-MgRoleManagementDirectoryRoleAssignmentScheduleInstance -All -ExpandProperty 'principal' }
+    catch { $activeRaw = Get-MgRoleManagementDirectoryRoleAssignmentScheduleInstance -All }
+    $active = foreach ($a in $activeRaw) {
+        $p = Resolve-Principal $a
+        $kind = 'Permanent'
+        $until = ''
+        if ($a.AssignmentType -eq 'Activated') { $kind = 'PIM activated' }
+        if ($a.EndDateTime) {
+            $until = ([datetime]$a.EndDateTime).ToLocalTime().ToString('yyyy-MM-dd HH:mm')
+            if ($kind -eq 'Permanent') { $kind = 'Time-bound' }
+        }
         [pscustomobject]@{
             Role          = $roleNames[$a.RoleDefinitionId]
-            Principal     = $name
-            PrincipalType = $type
+            Principal     = $p.Name
+            PrincipalType = $p.Type
+            Assignment    = $kind
+            Until         = $until
         }
     }
-    Write-AgentLog -Action 'read-role-assignments' -Result 'ok' -Detail "count=$(@($assignments).Count)"
+    Write-AgentLog -Action 'read-active-assignments' -Result 'ok' -Detail "count=$(@($active).Count)"
+
+    # Eligible = PIM assignments a person can activate when needed.
+    try   { $eligibleRaw = Get-MgRoleManagementDirectoryRoleEligibilitySchedule -All -ExpandProperty 'principal' }
+    catch { $eligibleRaw = Get-MgRoleManagementDirectoryRoleEligibilitySchedule -All }
+    $eligible = foreach ($e in $eligibleRaw) {
+        $p = Resolve-Principal $e
+        $until = 'No end date'
+        if ($e.ScheduleInfo -and $e.ScheduleInfo.Expiration -and $e.ScheduleInfo.Expiration.EndDateTime) {
+            $until = ([datetime]$e.ScheduleInfo.Expiration.EndDateTime).ToLocalTime().ToString('yyyy-MM-dd')
+        }
+        [pscustomobject]@{
+            Role          = $roleNames[$e.RoleDefinitionId]
+            Principal     = $p.Name
+            PrincipalType = $p.Type
+            Assignment    = 'Eligible (PIM)'
+            Until         = $until
+        }
+    }
+    Write-AgentLog -Action 'read-eligible-assignments' -Result 'ok' -Detail "count=$(@($eligible).Count)"
 
     # 5. Rule-based findings. Deterministic, so a human can check every one.
     $findings = @()
-    $globalAdmins = @($assignments | Where-Object Role -eq 'Global Administrator')
-    if ($globalAdmins.Count -gt $MaxGlobalAdmins) {
-        $findings += "Global Administrator is held by $($globalAdmins.Count) principals (limit $MaxGlobalAdmins). Review whether each one needs it."
+    $standingGA = @($active | Where-Object { $_.Role -eq 'Global Administrator' -and $_.Assignment -eq 'Permanent' })
+    if ($standingGA.Count -gt $MaxStandingGlobalAdmins) {
+        $findings += "Global Administrator is held permanently by $($standingGA.Count) principals (limit $MaxStandingGlobalAdmins, break-glass only): $((@($standingGA.Principal) | Sort-Object) -join ', '). Make the others eligible through PIM."
     }
-    foreach ($a in $assignments | Where-Object PrincipalType -ne 'user') {
+    foreach ($a in $active | Where-Object { $_.Assignment -eq 'Permanent' -and $_.Role -ne 'Global Administrator' -and $_.PrincipalType -eq 'user' }) {
+        $findings += "'$($a.Principal)' holds '$($a.Role)' permanently. Consider making it eligible through PIM so it's only active when needed."
+    }
+    foreach ($a in $active | Where-Object { $_.PrincipalType -ne 'user' -and $_.PrincipalType -ne 'unknown' }) {
         $findings += "$($a.PrincipalType) '$($a.Principal)' holds '$($a.Role)'. Non-human identities with admin roles need a named owner and a reason."
     }
     if ($unreadable -gt 0) {
-        $findings += "$unreadable role holder name(s) couldn't be read. The agent may lack permission to read user profiles; the review is incomplete until this is fixed."
+        $findings += "$unreadable role holder name(s) couldn't be read. The review is incomplete until this is fixed."
     }
-    $byPrincipal = $assignments | Where-Object Principal -ne '(name not readable)' | Group-Object Principal | Where-Object Count -gt 1
-    foreach ($p in $byPrincipal) {
-        $findings += "'$($p.Name)' holds $($p.Count) roles: $((@($p.Group.Role) | Sort-Object) -join ', '). Check that all are still needed."
-    }
-    Write-AgentLog -Action 'evaluate-rules' -Result 'ok' -Detail "findings=$($findings.Count)"
+    $activations = @($active | Where-Object Assignment -eq 'PIM activated')
+    Write-AgentLog -Action 'evaluate-rules' -Result 'ok' -Detail "findings=$($findings.Count) activations=$($activations.Count)"
 
     # 6. Optional AI summary. Only display names and role names are sent.
     $aiSummary = $null
@@ -126,7 +178,7 @@ try {
         if (-not $apiKey) {
             Write-AgentLog -Action 'ai-summary' -Result 'skipped' -Detail "Env var $($config.AI.ApiKeyEnvVar) not set"
         } else {
-            $dataLines = ($assignments | Sort-Object Role, Principal | ForEach-Object { "- $($_.Role): $($_.Principal) ($($_.PrincipalType))" }) -join "`n"
+            $dataLines = (@($active) + @($eligible) | Sort-Object Role, Principal | ForEach-Object { "- $($_.Role): $($_.Principal) ($($_.PrincipalType), $($_.Assignment))" }) -join "`n"
             $prompt = @"
 You are helping a human administrator review Microsoft Entra admin role assignments.
 Write a short, plain-English review (under 150 words) with up to 3 recommendations.
@@ -156,12 +208,24 @@ $dataLines
     $lines += ''
     $lines += "Generated by $AgentName. Read-only. A human decides what to change."
     $lines += ''
-    $lines += '## Role assignments'
+    $lines += '## Active assignments'
     $lines += ''
-    $lines += '| Role | Assigned to | Type |'
-    $lines += '| --- | --- | --- |'
-    foreach ($a in $assignments | Sort-Object Role, Principal) {
-        $lines += "| $($a.Role) | $($a.Principal) | $($a.PrincipalType) |"
+    $lines += '| Role | Assigned to | Type | Assignment | Until |'
+    $lines += '| --- | --- | --- | --- | --- |'
+    foreach ($a in $active | Sort-Object Role, Principal) {
+        $lines += "| $($a.Role) | $($a.Principal) | $($a.PrincipalType) | $($a.Assignment) | $($a.Until) |"
+    }
+    $lines += ''
+    $lines += '## Eligible assignments (PIM)'
+    $lines += ''
+    if (@($eligible).Count -eq 0) {
+        $lines += 'None.'
+    } else {
+        $lines += '| Role | Eligible user | Type | Eligibility ends |'
+        $lines += '| --- | --- | --- | --- |'
+        foreach ($e in $eligible | Sort-Object Role, Principal) {
+            $lines += "| $($e.Role) | $($e.Principal) | $($e.PrincipalType) | $($e.Until) |"
+        }
     }
     $lines += ''
     $lines += '## Findings (rule-based)'
@@ -181,14 +245,22 @@ $dataLines
     Write-Host ''
     Write-Host "Access review: Entra admin roles ($stamp)" -ForegroundColor White
     Write-Host ('-' * 50) -ForegroundColor DarkGray
-    $assignments | Sort-Object Role, Principal |
-        Format-Table @{ Label = 'Role'; Expression = { $_.Role } },
-                     @{ Label = 'Assigned to'; Expression = { $_.Principal } },
-                     @{ Label = 'Type'; Expression = { $_.PrincipalType } } -AutoSize |
+    Write-Host 'Active assignments' -ForegroundColor White
+    $active | Sort-Object Role, Principal |
+        Format-Table Role, @{ Label = 'Assigned to'; Expression = { $_.Principal } }, Assignment, Until -AutoSize |
         Out-String | Write-Host
+    Write-Host 'Eligible assignments (PIM)' -ForegroundColor White
+    if (@($eligible).Count -eq 0) {
+        Write-Host '  None' -ForegroundColor DarkGray
+    } else {
+        $eligible | Sort-Object Role, Principal |
+            Format-Table Role, @{ Label = 'Eligible user'; Expression = { $_.Principal } }, @{ Label = 'Eligibility ends'; Expression = { $_.Until } } -AutoSize |
+            Out-String | Write-Host
+    }
     $gaColor = 'Green'
-    if ($globalAdmins.Count -gt $MaxGlobalAdmins) { $gaColor = 'Yellow' }
-    Write-Host ("Global Administrators: {0} (limit {1})" -f $globalAdmins.Count, $MaxGlobalAdmins) -ForegroundColor $gaColor
+    if ($standingGA.Count -gt $MaxStandingGlobalAdmins) { $gaColor = 'Yellow' }
+    Write-Host ("Standing Global Administrators: {0} (limit {1}, break-glass only)" -f $standingGA.Count, $MaxStandingGlobalAdmins) -ForegroundColor $gaColor
+    Write-Host ("Active PIM activations right now: {0}" -f $activations.Count) -ForegroundColor Cyan
     Write-Host ''
     if ($findings.Count -eq 0) {
         Write-Host 'Findings: none' -ForegroundColor Green
