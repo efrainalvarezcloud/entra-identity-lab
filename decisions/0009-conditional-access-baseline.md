@@ -1,6 +1,6 @@
 # 0009 Conditional Access baseline replaces security defaults
 
-Status: Policies On, security defaults off, CA002 verified in a live sign-in. Emergency-account What If check pending.
+Status: Done. Policies On, security defaults off, verified with a live sign-in and What If.
 
 Problem: Security defaults give one fixed baseline with no exceptions, pilots or reporting. The lab needs targeted policies, a safe exclusion for emergency accounts, and evidence of what each policy does.
 Choice: Two policies first, built in report-only mode, then turned On in the same sitting that security defaults were disabled.
@@ -17,5 +17,5 @@ What broke:
 Rollback: Set CA001 and CA002 to Off or Report-only. To return to security defaults, delete all Conditional Access policies first (security defaults can't be enabled while any policy exists in any state), then enable it in Entra ID > Overview > Properties.
 Result:
   - Confirmed: CA001 and CA002 On. Security defaults disabled. Microsoft-managed policies: 0.
-  - Pending: What If for an emergency access account shows no policies apply.
+  - Confirmed on 2026-12-18: What If for an emergency access account (Windows, browser, one cloud app) returned 0 policies that will apply. The break-glass exclusion works.
   - Confirmed: The helpdesk test user's sign-in to the Azure portal, a few minutes after the switch-over, showed CA002-Admins-RequireMFA: Success and CA001-All-BlockLegacyAuth: Not applied, with no security defaults row. Before the switch-over, the same user's sign-in showed only "Security defaults."

@@ -1,0 +1,14 @@
+# 0012 CA003: MFA for all users, pilot first
+
+Status: Report-only for the pilot group. Widening to all users next.
+
+Problem: CA002 protects admins, but ordinary users could still sign in with a password alone. Microsoft recommends a baseline policy that requires MFA for all users on all resources.
+Choice: CA003-All-RequireMFA. Authentication strength: Multifactor authentication. All resources. Exclude SG-BreakGlass.
+  - Rolled out in stages: report-only for SG-CA-Pilot (two HR and Sales users), then all users, then On.
+  - Why stages: a policy that hits everyone at once can lock out people who haven't registered MFA yet. A pilot group shows what will happen with low impact.
+What broke: The pilot user's first sign-ins came only minutes after the policy was created and showed "Not applicable" on the Report-only tab. New policies can take a few minutes to take effect. What If confirmed the policy targets the pilot user correctly.
+Before widening to all users:
+  - Check that test users can register MFA when prompted. In a real organization, run an MFA registration campaign first, and use Temporary Access Pass for people without a phone.
+  - Keep SG-BreakGlass excluded.
+Rollback: Set CA003 to Off or Report-only.
+Result: What If on 2026-12-18: CA003 applies to the pilot user (report-only). Emergency access account: 0 policies apply.
