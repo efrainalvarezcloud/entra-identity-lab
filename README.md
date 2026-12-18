@@ -26,10 +26,10 @@ flowchart LR
 | Phase | Topic | Status |
 | --- | --- | --- |
 | 1 | Entra basics: users, groups, break-glass, MFA | Done |
-| 2 | Conditional Access (report-only first) | Planned (see docs/phase-2-ca-plan.md); waiting on P2 trial |
-| 3 | Privileged Identity Management | Not started |
+| 2 | Conditional Access (report-only first) | In progress: CA001 and CA002 On, security defaults off. CA003 (all users) next |
+| 3 | Privileged Identity Management | Done: all admin roles eligible through PIM; only break-glass is permanent |
 | 4 | Intune device compliance (optional) | Not started |
-| 5 | AI agent with its own governed identity | In progress: identity, guardrails and first review done; AI summary next |
+| 5 | AI agent with its own governed identity | In progress: identity, guardrails, PIM-aware reviews done; AI summary next |
 | 6 | Export configuration with Microsoft Graph PowerShell | Started: inventory export script |
 
 ## Repo layout

@@ -7,7 +7,7 @@ Made-up identities only. No domains, IDs or passwords are stored here.
 | Account | Type | Role | Notes |
 | --- | --- | --- | --- |
 | Efrain Alvarez (personal account) | Tenant creator, billing owner | Billing Administrator (Global Administrator removed, see decision 0007) | Owns the Azure subscription and billing |
-| labadmin | Cloud-only admin | Global Administrator (moves to PIM-eligible in Phase 3) | Daily admin work |
+| labadmin | Cloud-only admin | Global Administrator, eligible through PIM (approval required, 2 hours) | Daily admin work |
 | ops-recovery-01 | Emergency access | Global Administrator, permanent | Excluded from Conditional Access |
 | ops-recovery-02 | Emergency access | Global Administrator, permanent | Excluded from Conditional Access |
 
@@ -15,9 +15,9 @@ Made-up identities only. No domains, IDs or passwords are stored here.
 
 | User | Job title | Department | Planned role or purpose |
 | --- | --- | --- | --- |
-| Jordan Reyes | IT Helpdesk Technician | IT | Helpdesk Administrator |
-| Priya Shah | Systems Administrator | IT | User Administrator |
-| Marcus Lee | IT Manager | IT | PIM approver (Phase 3) |
+| Jordan Reyes | IT Helpdesk Technician | IT | Helpdesk Administrator, eligible through PIM |
+| Priya Shah | Systems Administrator | IT | User Administrator, eligible through PIM; PIM approver |
+| Marcus Lee | IT Manager | IT | PIM approver for Global Administrator; agent business sponsor |
 | Dana Brooks | HR Manager | HR | Conditional Access pilot |
 | Luis Ortega | HR Specialist | HR | Standard user |
 | Kayla Nguyen | Sales Director | Sales | Conditional Access pilot |
