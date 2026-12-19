@@ -21,6 +21,8 @@ flowchart LR
     Agent --> AgentLog["Agent action log"]
 ```
 
+**Start here:** [docs/lab-walkthrough.md](docs/lab-walkthrough.md) explains every phase and script in plain language.
+
 ## Progress
 
 | Phase | Topic | Status |
