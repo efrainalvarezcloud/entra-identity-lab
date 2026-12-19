@@ -26,7 +26,7 @@ flowchart LR
 | Phase | Topic | Status |
 | --- | --- | --- |
 | 1 | Entra basics: users, groups, break-glass, MFA | Done |
-| 2 | Conditional Access (report-only first) | In progress: CA001 and CA002 On, security defaults off. CA003 (all users) next |
+| 2 | Conditional Access (report-only first) | Done except CA004: CA001 to CA003 On, risk-based CA005 and CA006 report-only. CA004 waits for Intune |
 | 3 | Privileged Identity Management | Done: all admin roles eligible through PIM; only break-glass is permanent |
 | 4 | Intune device compliance (optional) | Not started |
 | 5 | AI agent with its own governed identity | In progress: identity, guardrails, PIM-aware reviews done; AI summary next |

@@ -1,5 +1,9 @@
 # Policies
 
-Redacted exports of Conditional Access policies and PIM role settings (JSON), added in Phase 6.
+Configuration exported as code, redacted so it's safe to publish.
 
-Raw exports go in `raw/` (ignored by Git). Copy them here only after replacing IDs and domains with placeholders such as `<TENANT_ID>` and `contoso-lab`, then run `scripts/Check-Redaction.ps1`.
+| Folder | Contents | Produced by |
+| --- | --- | --- |
+| `conditional-access/` | One JSON file per Conditional Access policy | `scripts/Export-ConditionalAccess.ps1` |
+
+How redaction works: group, user and role IDs are replaced with readable names (for example `group:SG-BreakGlass`, `role:Global Administrator`). Any other GUID, such as tenant or policy IDs, becomes `<ID>`. Raw exports stay in `raw/`, which Git ignores. Run `scripts/Check-Redaction.ps1` before every commit; the pre-push hook runs it automatically.

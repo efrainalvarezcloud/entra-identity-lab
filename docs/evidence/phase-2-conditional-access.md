@@ -15,6 +15,9 @@ Source: Microsoft Entra admin center. Times in UTC. No IDs or domains recorded.
 | --- | --- | --- |
 | CA001-All-BlockLegacyAuth | On | SG-BreakGlass |
 | CA002-Admins-RequireMFA | On | SG-BreakGlass |
+| CA003-All-RequireMFA | On (since 2026-12-18) | SG-BreakGlass |
+| CA005-All-SignInRisk-MFA | Report-only | SG-BreakGlass |
+| CA006-All-UserRisk-PasswordChange | Report-only | SG-BreakGlass |
 
 Security defaults: disabled. Microsoft-managed policies: 0.
 
