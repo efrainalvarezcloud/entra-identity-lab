@@ -19,6 +19,16 @@ agent/logs/
 raw/
 *.raw.json
 
+# Hyper-V virtual machines and disks (huge, and they contain the whole OS)
+VM/
+*.vhdx
+*.avhdx
+*.vhd
+*.vmcx
+*.vmrs
+*.vmgs
+*.iso
+
 # Python
 __pycache__/
 .venv/
