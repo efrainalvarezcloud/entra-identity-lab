@@ -11,7 +11,7 @@ This is the plain-language guide to the lab. Part 1 covers each phase: what "don
 | 3. PIM | Done | No one holds standing admin rights except the emergency accounts. Activation proven with approval |
 | 4. Intune | In progress | A Windows VM is enrolled and compliant, BitLocker on, CA004 tested |
 | 5. AI agent | In progress | Own identity, least privilege, guardrails, logging and a sponsor are done. An AI summary remains |
-| 6. Export as code | In progress | Conditional Access exported. PIM role settings export remains |
+| 6. Export as code | In progress | Conditional Access and PIM settings exported, drift found and fixed. Conditional Access export to refresh from the VM |
 
 ---
 
@@ -42,7 +42,7 @@ This is the plain-language guide to the lab. Part 1 covers each phase: what "don
 | Policy | What it does | State |
 | --- | --- | --- |
 | CA001-All-BlockLegacyAuth | Blocks old protocols that can't do MFA | On |
-| CA002-Admins-RequireMFA | MFA for 14 admin roles | On |
+| CA002-Admins-RequireMFA | MFA for admin roles, including Global Reader | On |
 | CA003-All-RequireMFA | MFA for everyone | On |
 | CA004-Admins-RequireCompliantDevice | Admin roles must use a compliant, Intune-managed device | On |
 | CA005-All-SignInRisk-MFA | Fresh MFA when a sign-in looks risky | Report-only |
@@ -107,9 +107,11 @@ Every policy excludes `SG-BreakGlass`.
 
 **Goal:** configuration that anyone can review, compare and rebuild, not just screenshots.
 
-**What was built:** an inventory export, and the Conditional Access export with redaction.
+**What was built:** an inventory export, the Conditional Access export, and the PIM settings export, each with redaction. Privileged reads run from the compliant VM with Global Reader, not Global Administrator (0018).
 
-**Done when:** PIM role settings are exported too.
+**How it was proven:** the first PIM export showed Helpdesk Administrator and User Administrator didn't require a justification, though decision 0011 said they did. The setting was fixed and a second export confirmed it. That's drift detection: the export compares what's live with what was decided.
+
+**Done when:** the Conditional Access export is refreshed from the VM (CA002 and CA004 now include Global Reader).
 
 ---
 
@@ -132,7 +134,7 @@ All scripts are **read-only**. None of them change the tenant.
 
 ### `.git\hooks\pre-push` (not in the repo, lives on your PC)
 
-- **What it is:** a two-line hook Git runs before each push.
+- **What it is:** a two-line hook Git runs before each push. Hooks aren't copied by `git clone`, so every copy of the repo (the host and the VM) needs its own.
 - **What it does:** runs `Check-Redaction.ps1`. If that fails, the push is stopped.
 - **Why it matters:** it turns a habit into a control.
 
@@ -149,7 +151,14 @@ All scripts are **read-only**. None of them change the tenant.
 - **Runs as:** you (delegated). It needs `Policy.Read.All`, plus permission to read group, user and role names so IDs can be swapped for names.
 - **Writes:** raw copies to `raw\conditional-access\` (ignored), and redacted copies to `policies/conditional-access/`. In the redacted copies, IDs become names like `group:SG-BreakGlass` or `role:Global Administrator`, and anything else becomes `<ID>`.
 - **Why it matters:** policies become readable, comparable and reviewable. A hiring manager can open CA002 and see exactly which 14 roles it covers and that break-glass is excluded.
-- **Why Global Admin was activated first:** the first run needed admin consent for `Policy.Read.All`. Later runs could use a lower read-only role such as Security Reader.
+- **Why Global Admin was activated first:** the first run needed admin consent for `Policy.Read.All`. Later runs use Global Reader, from the compliant VM (0018).
+
+### `scripts/Export-PimSettings.ps1`
+
+- **What it is:** an export of the PIM settings for every Entra role that has an eligible or active assignment, plus who holds each role and until when.
+- **Runs as:** you (delegated), with `RoleManagement.Read.Directory` and `User.ReadBasic.All`, both already consented. Needs an active Global Reader role, run from the VM.
+- **Writes:** raw responses to `raw\pim\` (ignored), redacted JSON per role to `policies/pim/`, and a table to `docs/evidence/pim-role-settings.md`.
+- **Why it matters:** decision records say what was intended. This proves what's live. Its first run found two roles missing a required justification (0011).
 
 ### `agent/Invoke-AccessReviewAgent.ps1`
 

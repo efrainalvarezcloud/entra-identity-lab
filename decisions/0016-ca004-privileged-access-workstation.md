@@ -4,7 +4,7 @@ Status: Done. On since 2026-12-18; enforcement proven on 2026-12-19.
 
 Problem: MFA and PIM prove who is acting. They don't stop a stolen session, or an admin working from an unmanaged, unencrypted, possibly infected computer.
 Choice: CA004-Admins-RequireCompliantDevice, turned On. All admin work is done from the Intune-managed, BitLocker-encrypted, compliant VM. That's a lightweight privileged access workstation (PAW).
-  - Users: 14 admin roles. Microsoft's recommended list, minus Billing Administrator, plus Intune Administrator. Exclude SG-BreakGlass only.
+  - Users: 15 admin roles. Microsoft's recommended list, minus Billing Administrator, plus Intune Administrator and (from 2026-12-19, see 0018) Global Reader. Exclude SG-BreakGlass only.
   - Target resources: all resources. Client apps: all. Device platforms: not configured, so every platform must be compliant. Grant: require device to be marked as compliant.
   - Considered and rejected: leaving it in report-only for convenience. The point of the lab is to work the way a security-conscious organization would, not to take shortcuts because it's a lab.
 How it fits with PIM: directory-role policies apply only to active role assignments. An eligible admin isn't in scope until they activate, and must sign in again after activating. Every admin session after that must come from the compliant device. Break-glass stays excluded as the recovery path.

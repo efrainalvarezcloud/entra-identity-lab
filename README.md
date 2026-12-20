@@ -32,7 +32,7 @@ flowchart LR
 | 3 | Privileged Identity Management | Done: all admin roles eligible through PIM; only break-glass is permanent |
 | 4 | Intune device compliance | In progress: VM enrolled and compliant, BitLocker applied, CA004 On; security baseline next |
 | 5 | AI agent with its own governed identity | In progress: identity, guardrails, PIM-aware reviews done; AI summary next |
-| 6 | Export configuration with Microsoft Graph PowerShell | Started: inventory export script |
+| 6 | Export configuration with Microsoft Graph PowerShell | In progress: inventory, Conditional Access and PIM settings exported. The PIM export caught real drift, now fixed |
 
 ## Repo layout
 
