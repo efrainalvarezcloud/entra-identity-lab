@@ -49,4 +49,7 @@ CA003-All-RequireMFA was created in report-only mode for SG-CA-Pilot only. The p
 
 Before switching On, a review of the exported JSON found and fixed three scoping gaps: the lab admin was excluded, four device platforms were excluded, and Billing Administrator was included. See decision 0016.
 
-To add: a blocked sign-in (error 53000) from the unmanaged host with an admin role active.
+| Lab admin, Global Administrator active, InPrivate window on the unmanaged host, CA004 On (2026-12-19) | Blocked: "Device must comply with your organization's compliance requirements" | Enforcement works. An active admin can't use a device Intune doesn't manage |
+| Lab admin, same day, Edge on the VM | Intune admin center opens. Device shows Compliant, Corporate, Intune | The managed device is the only way in for admin work |
+
+The block page screenshot shows the tenant domain, so it's kept out of the repo.

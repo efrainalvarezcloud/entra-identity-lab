@@ -59,7 +59,7 @@ Every policy excludes `SG-BreakGlass`.
 - What If: the emergency account gets 0 policies, and the pilot user gets CA003.
 - The policies themselves, exported as JSON in `policies/conditional-access/`.
 
-- CA004: the lab admin's sign-in from the VM, with Global Administrator active, showed Report-only: Success before the policy was switched On.
+- CA004: the lab admin's sign-in from the VM, with Global Administrator active, showed Report-only: Success before the policy was switched On. After it was On, the same admin was blocked on the unmanaged host ("Device must comply...") and allowed on the VM.
 
 **Done when:** all six policies are in their intended state and exported. Done on 2026-12-18, with CA004 turned On after the Intune work in Phase 4.
 
@@ -85,7 +85,7 @@ Every policy excludes `SG-BreakGlass`.
 
 **Done so far:** Intune Plan 1 trial, a Windows 11 Enterprise Hyper-V VM joined to Entra and auto-enrolled (0014), compliance and BitLocker policies with the device reporting Compliant (0015), and CA004 On so admin roles can only be used from it (0016).
 
-**Remaining:** security baseline, confirm the BitLocker recovery key is in Entra, capture a blocked host sign-in for CA004.
+**Remaining:** security baseline, confirm the BitLocker recovery key is in Entra.
 
 **Done when:** the VM shows Compliant, BitLocker's recovery key is stored in Entra, and CA004 blocks a non-compliant browser but allows the VM.
 

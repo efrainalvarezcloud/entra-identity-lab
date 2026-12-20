@@ -1,6 +1,6 @@
 # 0016 CA004: admin work only from a compliant device
 
-Status: On since 2026-12-18. Negative test (blocked sign-in from the unmanaged host) still to capture.
+Status: Done. On since 2026-12-18; enforcement proven on 2026-12-19.
 
 Problem: MFA and PIM prove who is acting. They don't stop a stolen session, or an admin working from an unmanaged, unencrypted, possibly infected computer.
 Choice: CA004-Admins-RequireCompliantDevice, turned On. All admin work is done from the Intune-managed, BitLocker-encrypted, compliant VM. That's a lightweight privileged access workstation (PAW).
@@ -18,5 +18,7 @@ What broke: a review of the exported policy (`policies/conditional-access/`) fou
   - Android, iOS, macOS and Linux were excluded. Microsoft suggests this for report-only policies to avoid repeated certificate prompts, but left in place after switching On, an admin on a phone or Mac would skip the device check.
   - Billing Administrator was included. The only holder is the personal Microsoft account that created the tenant, which can't sign in to the VM as a tenant user, so it would be blocked. Billing Administrator can't change identities or policies; CA002 still requires MFA for it. Accepted exception. Intune Administrator was added instead, since Intune work now happens from the VM.
 Rollback: set CA004 to Report-only or Off from the compliant VM, or with a break-glass account if no compliant device is available.
-Result: CA004 On, exported and committed. The VM passes the device check. To add: screenshot of a blocked sign-in (error 53000, device not compliant) from an InPrivate window on the host with an admin role active.
+Result: CA004 On, exported and committed. Both sides proven:
+  - Allowed: Edge on the compliant VM passes the device check, and the Intune admin center works from there as the lab admin.
+  - Blocked: the lab admin, with Global Administrator active, signing in from an InPrivate window on the unmanaged host got "Device must comply with your organization's compliance requirements". Admin work is now only possible from the managed VM.
 Follow-up: make the lab admin eligible for Intune Administrator without approval, so day-to-day Intune work doesn't need Global Administrator (update 0011).

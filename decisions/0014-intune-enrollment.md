@@ -1,6 +1,6 @@
 # 0014 Intune trial and device enrollment
 
-Status: Device enrolled. Compliance, BitLocker and baseline next.
+Status: Done. Device enrolled, renamed and compliant.
 
 Problem: Identity controls prove who is signing in, not what device they're using. CA004 (compliant device for admins) needs devices managed by Intune.
 Choice:
@@ -15,4 +15,4 @@ What broke:
   - Fixed by deleting the VM and its stale Entra device object, then rebuilding in the right order: Intune and enrollment scope first, then join during Windows setup.
 Lesson: Order matters. Set up MDM before devices join, which is the same principle as Windows Autopilot. Also remove stale device objects when a device is rebuilt.
 Rollback: Delete the device in Intune and Entra. Remove the user from SG-Intune-Pilot.
-Result: The rebuilt VM is Entra joined and listed in Intune.
+Result: The rebuilt VM is Entra joined and listed in Intune. Renamed from the random setup name to LAB-WIN11-01 with the Intune Rename action, so devices follow a naming standard. Intune shows it as Compliant and Corporate-owned.
