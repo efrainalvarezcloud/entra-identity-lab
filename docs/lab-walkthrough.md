@@ -9,7 +9,7 @@ This is the plain-language guide to the lab. Part 1 covers each phase: what "don
 | 1. Entra basics | Done | Users, groups, least-privilege roles, two emergency accounts and MFA exist, with evidence in the audit log |
 | 2. Conditional Access | Done | Baseline policies On, break-glass proven excluded, risk policies in report-only, exported as code |
 | 3. PIM | Done | No one holds standing admin rights except the emergency accounts. Activation proven with approval |
-| 4. Intune | In progress | A Windows VM is enrolled and compliant, BitLocker on, CA004 tested |
+| 4. Intune | Done | A Windows VM is enrolled and compliant, BitLocker on, CA004 tested |
 | 5. AI agent | In progress | Own identity, least privilege, guardrails, logging and a sponsor are done. An AI summary remains |
 | 6. Export as code | In progress | Conditional Access and PIM settings exported, drift found and fixed. Conditional Access export to refresh from the VM |
 
@@ -79,13 +79,13 @@ Every policy excludes `SG-BreakGlass`.
 
 **Optional extras:** review PIM alerts. Try an access review of Global Administrator, and record it even if licensing blocks it.
 
-## Phase 4: Intune (in progress)
+## Phase 4: Intune (done)
 
 **Goal:** device trust. Admins can only work from a managed, encrypted, compliant computer.
 
 **Done so far:** Intune Plan 1 trial, a Windows 11 Enterprise Hyper-V VM joined to Entra and auto-enrolled (0014), compliance and BitLocker policies with the device reporting Compliant (0015), and CA004 On so admin roles can only be used from it (0016).
 
-**Remaining:** security baseline, confirm the BitLocker recovery key is in Entra.
+**Also done:** BitLocker recovery key confirmed in Entra (0015), and the Windows security baseline applied with 0 errors and 0 conflicts (0017).
 
 **Done when:** the VM shows Compliant, BitLocker's recovery key is stored in Entra, and CA004 blocks a non-compliant browser but allows the VM.
 
