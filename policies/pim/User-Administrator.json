@@ -300,7 +300,8 @@
                                                                          ]
                                                 },
                                      "enabledRules":  [
-                                                          "MultiFactorAuthentication"
+                                                          "MultiFactorAuthentication",
+                                                          "Justification"
                                                       ]
                                  },
                                  {
@@ -449,7 +450,7 @@
                                           "displayName":  "Lab Admin",
                                           "id":  null
                                       },
-                   "lastModifiedDateTime":  "\/Date(1797627307743)\/",
+                   "lastModifiedDateTime":  "\/Date(1797734770553)\/",
                    "isOrganizationDefault":  false
                },
     "scopeId":  "/",

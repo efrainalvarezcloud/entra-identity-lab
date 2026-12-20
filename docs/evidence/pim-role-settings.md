@@ -6,6 +6,6 @@ Durations use ISO 8601: PT2H = 2 hours, P365D = 365 days.
 | Role | Eligible | Active now | Max activation | Required on activation | Approval | Max eligible assignment | Max active assignment |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Global Administrator | Lab Admin (until 2027-12-17) | Ops Recovery 01 (assigned, Permanent); Ops Recovery 02 (assigned, Permanent) | PT2H | MultiFactorAuthentication, Justification | Yes: Marcus Lee, Priya Shah | P365D | Permanent allowed |
-| Helpdesk Administrator | Jordan Reyes (until 2027-12-18) |  | PT4H | MultiFactorAuthentication | No | Permanent allowed | Permanent allowed |
+| Helpdesk Administrator | Jordan Reyes (until 2027-12-18) |  | PT4H | MultiFactorAuthentication, Justification | No | Permanent allowed | Permanent allowed |
 | Global Reader | Lab Admin (until 2027-12-20) | Lab Admin (PIM activated, 2026-12-20 06:39) | PT4H | MultiFactorAuthentication, Justification | No | P365D | P180D |
-| User Administrator | Priya Shah (until 2027-12-18) |  | PT4H | MultiFactorAuthentication | No | Permanent allowed | Permanent allowed |
+| User Administrator | Priya Shah (until 2027-12-18) |  | PT4H | MultiFactorAuthentication, Justification | No | Permanent allowed | Permanent allowed |
