@@ -42,7 +42,7 @@
                                                                          ]
                                                 },
                                      "maximumDuration":  "P365D",
-                                     "isExpirationRequired":  false
+                                     "isExpirationRequired":  true
                                  },
                                  {
                                      "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
@@ -153,7 +153,7 @@
                                                                          ]
                                                 },
                                      "maximumDuration":  "P180D",
-                                     "isExpirationRequired":  false
+                                     "isExpirationRequired":  true
                                  },
                                  {
                                      "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
@@ -450,7 +450,7 @@
                                           "displayName":  "Lab Admin",
                                           "id":  null
                                       },
-                   "lastModifiedDateTime":  "\/Date(1797734770553)\/",
+                   "lastModifiedDateTime":  "\/Date(1797736043710)\/",
                    "isOrganizationDefault":  false
                },
     "scopeId":  "/",
