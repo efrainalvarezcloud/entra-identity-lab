@@ -1,6 +1,6 @@
 # 0015 Compliance policy and BitLocker
 
-Status: Device Compliant in Intune. Recovery key in Entra to confirm.
+Status: Done. Device Compliant in Intune; BitLocker recovery key stored in Entra.
 
 Problem: "Managed" isn't the same as "healthy." CA004 needs a definition of a healthy device, and the device needs to actually meet it.
 Choice:
@@ -15,4 +15,4 @@ Why both: the compliance policy checks the rule, and the encryption policy makes
 Expected behavior: the device reports Not compliant until BitLocker finishes and a restart lets health attestation report Secure Boot and BitLocker. That can take up to an hour.
 What broke: The policy also included "Microsoft Defender Antimalware security intelligence up-to-date." A freshly installed VM had out-of-date definitions, so 10 of 11 settings passed and the device stayed Not compliant. Updating Defender definitions inside the VM, then syncing, fixed it. A new device isn't compliant just because it's new. Its protections have to be current.
 Rollback: Unassign or delete both policies. Turning off BitLocker on the device needs the recovery key or local admin rights.
-Result: All 11 compliance settings pass, and the device reports Compliant in Intune.
+Result: All 11 compliance settings pass, and the device reports Compliant in Intune. A BitLocker recovery key for LAB-WIN11-01 is listed on the device in Intune (Tools > BitLocker recovery keys), so the disk can be recovered without the device itself. The key is not recorded here.
