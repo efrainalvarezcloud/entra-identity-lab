@@ -1,0 +1,458 @@
+﻿{
+    "policyId":  "DirectoryRole_<ID>_role:Global Reader",
+    "id":  "DirectoryRole_<ID>_role:Global Reader_role:Global Reader",
+    "roleDefinitionId":  "role:Global Reader",
+    "policy":  {
+                   "scopeId":  "/",
+                   "rules":  [
+                                 {
+                                     "id":  "Enablement_Admin_Eligibility",
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyEnablementRule",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Eligibility",
+                                                    "caller":  "Admin",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "enabledRules":  [
+
+                                                      ]
+                                 },
+                                 {
+                                     "id":  "Expiration_Admin_Eligibility",
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyExpirationRule",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Eligibility",
+                                                    "caller":  "Admin",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "maximumDuration":  "P365D",
+                                     "isExpirationRequired":  true
+                                 },
+                                 {
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
+                                     "notificationType":  "Email",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Eligibility",
+                                                    "caller":  "Admin",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "recipientType":  "Admin",
+                                     "id":  "Notification_Admin_Admin_Eligibility",
+                                     "notificationLevel":  "All",
+                                     "isDefaultRecipientsEnabled":  true,
+                                     "notificationRecipients":  [
+
+                                                                ]
+                                 },
+                                 {
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
+                                     "notificationType":  "Email",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Eligibility",
+                                                    "caller":  "Admin",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "recipientType":  "Requestor",
+                                     "id":  "Notification_Requestor_Admin_Eligibility",
+                                     "notificationLevel":  "All",
+                                     "isDefaultRecipientsEnabled":  true,
+                                     "notificationRecipients":  [
+
+                                                                ]
+                                 },
+                                 {
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
+                                     "notificationType":  "Email",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Eligibility",
+                                                    "caller":  "Admin",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "recipientType":  "Approver",
+                                     "id":  "Notification_Approver_Admin_Eligibility",
+                                     "notificationLevel":  "All",
+                                     "isDefaultRecipientsEnabled":  true,
+                                     "notificationRecipients":  [
+
+                                                                ]
+                                 },
+                                 {
+                                     "id":  "Enablement_Admin_Assignment",
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyEnablementRule",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "Admin",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "enabledRules":  [
+                                                          "Justification"
+                                                      ]
+                                 },
+                                 {
+                                     "id":  "Expiration_Admin_Assignment",
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyExpirationRule",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "Admin",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "maximumDuration":  "P180D",
+                                     "isExpirationRequired":  true
+                                 },
+                                 {
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
+                                     "notificationType":  "Email",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "Admin",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "recipientType":  "Admin",
+                                     "id":  "Notification_Admin_Admin_Assignment",
+                                     "notificationLevel":  "All",
+                                     "isDefaultRecipientsEnabled":  true,
+                                     "notificationRecipients":  [
+
+                                                                ]
+                                 },
+                                 {
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
+                                     "notificationType":  "Email",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "Admin",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "recipientType":  "Requestor",
+                                     "id":  "Notification_Requestor_Admin_Assignment",
+                                     "notificationLevel":  "All",
+                                     "isDefaultRecipientsEnabled":  true,
+                                     "notificationRecipients":  [
+
+                                                                ]
+                                 },
+                                 {
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
+                                     "notificationType":  "Email",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "Admin",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "recipientType":  "Approver",
+                                     "id":  "Notification_Approver_Admin_Assignment",
+                                     "notificationLevel":  "All",
+                                     "isDefaultRecipientsEnabled":  true,
+                                     "notificationRecipients":  [
+
+                                                                ]
+                                 },
+                                 {
+                                     "id":  "Approval_EndUser_Assignment",
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyApprovalRule",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "EndUser",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "setting":  {
+                                                     "isApprovalRequired":  false,
+                                                     "approvalStages":  [
+                                                                            {
+                                                                                "isEscalationEnabled":  false,
+                                                                                "approvalStageTimeOutInDays":  1,
+                                                                                "escalationApprovers":  [
+
+                                                                                                        ],
+                                                                                "escalationTimeInMinutes":  0,
+                                                                                "primaryApprovers":  [
+
+                                                                                                     ],
+                                                                                "isApproverJustificationRequired":  true
+                                                                            }
+                                                                        ],
+                                                     "isApprovalRequiredForExtension":  false,
+                                                     "isRequestorJustificationRequired":  true,
+                                                     "approvalMode":  "SingleStage"
+                                                 }
+                                 },
+                                 {
+                                     "id":  "AuthenticationContext_EndUser_Assignment",
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyAuthenticationContextRule",
+                                     "isEnabled":  false,
+                                     "claimValue":  null,
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "EndUser",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                }
+                                 },
+                                 {
+                                     "id":  "Enablement_EndUser_Assignment",
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyEnablementRule",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "EndUser",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "enabledRules":  [
+                                                          "MultiFactorAuthentication",
+                                                          "Justification"
+                                                      ]
+                                 },
+                                 {
+                                     "id":  "Expiration_EndUser_Assignment",
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyExpirationRule",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "EndUser",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "maximumDuration":  "PT4H",
+                                     "isExpirationRequired":  false
+                                 },
+                                 {
+                                     "id":  "CustomExtension_PreApproval_EndUser_Assignment",
+                                     "isEnabled":  false,
+                                     "displayName":  null,
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyCustomExtensionRule",
+                                     "customExtensionId":  "",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "EndUser",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "customAttributes":  [
+
+                                                          ]
+                                 },
+                                 {
+                                     "id":  "CustomExtension_PostApproval_EndUser_Assignment",
+                                     "isEnabled":  false,
+                                     "displayName":  null,
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyCustomExtensionRule",
+                                     "customExtensionId":  "",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "EndUser",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "customAttributes":  [
+
+                                                          ]
+                                 },
+                                 {
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
+                                     "notificationType":  "Email",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "EndUser",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "recipientType":  "Admin",
+                                     "id":  "Notification_Admin_EndUser_Assignment",
+                                     "notificationLevel":  "All",
+                                     "isDefaultRecipientsEnabled":  true,
+                                     "notificationRecipients":  [
+
+                                                                ]
+                                 },
+                                 {
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
+                                     "notificationType":  "Email",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "EndUser",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "recipientType":  "Requestor",
+                                     "id":  "Notification_Requestor_EndUser_Assignment",
+                                     "notificationLevel":  "All",
+                                     "isDefaultRecipientsEnabled":  true,
+                                     "notificationRecipients":  [
+
+                                                                ]
+                                 },
+                                 {
+                                     "@odata.type":  "#microsoft.graph.unifiedRoleManagementPolicyNotificationRule",
+                                     "notificationType":  "Email",
+                                     "target":  {
+                                                    "operations":  [
+                                                                       "all"
+                                                                   ],
+                                                    "level":  "Assignment",
+                                                    "caller":  "EndUser",
+                                                    "inheritableSettings":  [
+
+                                                                            ],
+                                                    "enforcedSettings":  [
+
+                                                                         ]
+                                                },
+                                     "recipientType":  "Approver",
+                                     "id":  "Notification_Approver_EndUser_Assignment",
+                                     "notificationLevel":  "All",
+                                     "isDefaultRecipientsEnabled":  true,
+                                     "notificationRecipients":  [
+
+                                                                ]
+                                 }
+                             ],
+                   "displayName":  "DirectoryRole",
+                   "scopeType":  "DirectoryRole",
+                   "id":  "DirectoryRole_<ID>_role:Global Reader",
+                   "description":  "DirectoryRole",
+                   "lastModifiedBy":  {
+                                          "displayName":  "Lab Admin",
+                                          "id":  null
+                                      },
+                   "lastModifiedDateTime":  "\/Date(1797733874280)\/",
+                   "isOrganizationDefault":  false
+               },
+    "scopeId":  "/",
+    "scopeType":  "DirectoryRole"
+}
