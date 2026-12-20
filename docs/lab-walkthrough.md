@@ -7,9 +7,9 @@ This is the plain-language guide to the lab. Part 1 covers each phase: what "don
 | Phase | Status | Done when |
 | --- | --- | --- |
 | 1. Entra basics | Done | Users, groups, least-privilege roles, two emergency accounts and MFA exist, with evidence in the audit log |
-| 2. Conditional Access | Done except CA004 | Baseline policies On, break-glass proven excluded, risk policies in report-only, exported as code |
+| 2. Conditional Access | Done | Baseline policies On, break-glass proven excluded, risk policies in report-only, exported as code |
 | 3. PIM | Done | No one holds standing admin rights except the emergency accounts. Activation proven with approval |
-| 4. Intune | Not started | A Windows VM is enrolled and compliant, BitLocker on, CA004 tested |
+| 4. Intune | In progress | A Windows VM is enrolled and compliant, BitLocker on, CA004 tested |
 | 5. AI agent | In progress | Own identity, least privilege, guardrails, logging and a sponsor are done. An AI summary remains |
 | 6. Export as code | In progress | Conditional Access exported. PIM role settings export remains |
 
@@ -33,7 +33,7 @@ This is the plain-language guide to the lab. Part 1 covers each phase: what "don
 
 **How it was proven:** the audit log, summarized in `docs/evidence/phase-1-audit-log.md`. Reading it caught a real gap: the break-glass group was missing its second account.
 
-## Phase 2: Conditional Access (done except CA004)
+## Phase 2: Conditional Access (done)
 
 **Goal:** replace Microsoft's one-size-fits-all security defaults with targeted policies, rolled out the way a real company would.
 
@@ -44,7 +44,7 @@ This is the plain-language guide to the lab. Part 1 covers each phase: what "don
 | CA001-All-BlockLegacyAuth | Blocks old protocols that can't do MFA | On |
 | CA002-Admins-RequireMFA | MFA for 14 admin roles | On |
 | CA003-All-RequireMFA | MFA for everyone | On |
-| CA004-Admins-RequireCompliantDevice | Admins must use a managed device | Waits for Phase 4 |
+| CA004-Admins-RequireCompliantDevice | Admin roles must use a compliant, Intune-managed device | On |
 | CA005-All-SignInRisk-MFA | Fresh MFA when a sign-in looks risky | Report-only |
 | CA006-All-UserRisk-PasswordChange | MFA plus password change when an account looks compromised | Report-only |
 
@@ -59,7 +59,9 @@ Every policy excludes `SG-BreakGlass`.
 - What If: the emergency account gets 0 policies, and the pilot user gets CA003.
 - The policies themselves, exported as JSON in `policies/conditional-access/`.
 
-**Done when:** CA004 is tested after Intune in Phase 4.
+- CA004: the lab admin's sign-in from the VM, with Global Administrator active, showed Report-only: Success before the policy was switched On.
+
+**Done when:** all six policies are in their intended state and exported. Done on 2026-12-18, with CA004 turned On after the Intune work in Phase 4.
 
 ## Phase 3: Privileged Identity Management (done)
 
@@ -77,11 +79,13 @@ Every policy excludes `SG-BreakGlass`.
 
 **Optional extras:** review PIM alerts. Try an access review of Global Administrator, and record it even if licensing blocks it.
 
-## Phase 4: Intune (not started)
+## Phase 4: Intune (in progress)
 
 **Goal:** device trust. Admins can only work from a managed, encrypted, compliant computer.
 
-**Plan:** start the Microsoft 365 E5 trial, enroll a Windows VM, create a compliance policy (BitLocker, firewall, minimum OS), apply a security baseline, then test CA004.
+**Done so far:** Intune Plan 1 trial, a Windows 11 Enterprise Hyper-V VM joined to Entra and auto-enrolled (0014), compliance and BitLocker policies with the device reporting Compliant (0015), and CA004 On so admin roles can only be used from it (0016).
+
+**Remaining:** security baseline, confirm the BitLocker recovery key is in Entra, capture a blocked host sign-in for CA004.
 
 **Done when:** the VM shows Compliant, BitLocker's recovery key is stored in Entra, and CA004 blocks a non-compliant browser but allows the VM.
 

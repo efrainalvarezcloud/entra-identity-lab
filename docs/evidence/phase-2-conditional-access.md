@@ -16,6 +16,7 @@ Source: Microsoft Entra admin center. Times in UTC. No IDs or domains recorded.
 | CA001-All-BlockLegacyAuth | On | SG-BreakGlass |
 | CA002-Admins-RequireMFA | On | SG-BreakGlass |
 | CA003-All-RequireMFA | On (since 2026-12-18) | SG-BreakGlass |
+| CA004-Admins-RequireCompliantDevice | On (since 2026-12-18) | SG-BreakGlass |
 | CA005-All-SignInRisk-MFA | Report-only | SG-BreakGlass |
 | CA006-All-UserRisk-PasswordChange | Report-only | SG-BreakGlass |
 
@@ -37,3 +38,15 @@ Same conditions each time: one cloud app, Windows, browser. The What If tool eva
 ## CA003 pilot
 
 CA003-All-RequireMFA was created in report-only mode for SG-CA-Pilot only. The pilot user's interactive sign-ins within minutes of creating the policy showed "Not applicable" on the Report-only tab. New policies can take a few minutes to take effect, so a later sign-in is the real test.
+
+## CA004: compliant device for admins (2026-12-18)
+
+| Test | Result | Meaning |
+| --- | --- | --- |
+| Lab admin, Global Administrator activated through PIM, Edge on the Intune-managed VM | CA004-Admins-RequireCompliantDevice: Report-only: Success | The VM passes the device check. It's the only compliant device in the tenant |
+| Same sign-in, CA005 and CA006 | Report-only: Not applied | Risk policies only trigger on a risky sign-in |
+| Lab admin before activating a role | CA004 not applied | Role-based policies only cover active assignments, so PIM activation brings the admin into scope |
+
+Before switching On, a review of the exported JSON found and fixed three scoping gaps: the lab admin was excluded, four device platforms were excluded, and Billing Administrator was included. See decision 0016.
+
+To add: a blocked sign-in (error 53000) from the unmanaged host with an admin role active.
