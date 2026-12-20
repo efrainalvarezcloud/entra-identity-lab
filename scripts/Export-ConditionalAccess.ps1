@@ -32,7 +32,10 @@ Get-MgRoleManagementDirectoryRoleDefinition -All | ForEach-Object {
 }
 
 $guid = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
-$policies = Get-MgIdentityConditionalAccessPolicy -All
+# -ErrorAction Stop on the call itself: Graph cmdlets can ignore the script-level setting,
+# and an export that fails quietly looks like an export that worked.
+$policies = Get-MgIdentityConditionalAccessPolicy -All -ErrorAction Stop
+if (-not $policies) { throw 'No Conditional Access policies returned. Check that a reader role (Global Reader) is active, then run Disconnect-MgGraph and try again.' }
 
 foreach ($p in $policies) {
     $safeName = ($p.DisplayName -replace '[^A-Za-z0-9\-_]', '_')
