@@ -95,7 +95,8 @@
                                                           "role:Password Administrator",
                                                           "role:Security Administrator",
                                                           "role:SharePoint Administrator",
-                                                          "role:User Administrator"
+                                                          "role:User Administrator",
+                                                          "role:Global Reader"
                                                       ],
                                      "IncludeUsers":  [
 
@@ -150,7 +151,7 @@
                                          ]
                       },
     "Id":  "<ID>",
-    "ModifiedDateTime":  "\/Date(1797547660664)\/",
+    "ModifiedDateTime":  "\/Date(1797892294932)\/",
     "SessionControls":  {
                             "ApplicationEnforcedRestrictions":  {
                                                                     "IsEnabled":  null
