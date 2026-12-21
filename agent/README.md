@@ -32,3 +32,14 @@ powershell -ExecutionPolicy Bypass -File .\agent\Invoke-AccessReviewAgent.ps1
 | Prompt-injection awareness | Names are treated as data. The agent has no write permissions, so injected text can only affect the report wording, never the tenant |
 | Logging | Every action goes to `logs/actions-<date>.jsonl`, and can be matched against Entra's service principal sign-in logs |
 | Human in the loop | The agent recommends; a person decides |
+
+## Guardrail test (2026-12-21)
+
+An extra permission (`User.Read.All`) was granted on purpose. The agent refused to run and logged it:
+
+```
+Agent holds permissions beyond its allow-list: User.Read.All. Refusing to run.
+{"action":"permission-check","result":"refused","detail":"Unexpected: User.Read.All"}
+```
+
+After the consent was revoked and the permission removed, it ran normally again. Details in [decisions/0006](../decisions/0006-agent-identity.md).

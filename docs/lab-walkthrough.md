@@ -10,8 +10,8 @@ This is the plain-language guide to the lab. Part 1 covers each phase: what "don
 | 2. Conditional Access | Done | Baseline policies On, break-glass proven excluded, risk policies in report-only, exported as code |
 | 3. PIM | Done | No one holds standing admin rights except the emergency accounts. Activation proven with approval |
 | 4. Intune | Done | A Windows VM is enrolled and compliant, BitLocker on, CA004 tested |
-| 5. AI agent | In progress | Own identity, least privilege, guardrails, logging and a sponsor are done. An AI summary remains |
-| 6. Export as code | In progress | Conditional Access and PIM settings exported, drift found and fixed. Conditional Access export to refresh from the VM |
+| 5. AI agent | In progress | Own identity, least privilege, logging and a sponsor are done, and the guardrail is tested. An AI summary remains |
+| 6. Export as code | Done | Conditional Access and PIM settings exported and matching the decision records |
 
 ---
 
@@ -101,9 +101,11 @@ Every policy excludes `SG-BreakGlass`.
 - Every action logged.
 - It reads active and eligible (PIM) role assignments and flags risks. Its findings caused real fixes: the extra Global Admin (0007), and standing roles moved into PIM (0011).
 
-**Done when:** an optional AI summary is added, and the guardrail is demonstrated by adding an extra permission and watching it refuse to run.
+**Guardrail proven (2026-12-21):** with an extra permission (User.Read.All) granted, the agent refused to run and logged the refusal. After consent was revoked, it ran normally (0006).
 
-## Phase 6: Export as code (in progress)
+**Done when:** an optional AI summary is added.
+
+## Phase 6: Export as code (done)
 
 **Goal:** configuration that anyone can review, compare and rebuild, not just screenshots.
 
@@ -111,7 +113,7 @@ Every policy excludes `SG-BreakGlass`.
 
 **How it was proven:** the first PIM export showed Helpdesk Administrator and User Administrator didn't require a justification, though decision 0011 said they did. The setting was fixed and a second export confirmed it. That's drift detection: the export compares what's live with what was decided.
 
-**Done when:** the Conditional Access export is refreshed from the VM (CA002 and CA004 now include Global Reader).
+**Done when:** PIM and Conditional Access exports match the decision records. Done on 2026-12-21: CA002 and CA004 both include Global Reader in the export.
 
 ---
 

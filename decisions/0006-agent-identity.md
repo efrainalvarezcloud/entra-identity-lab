@@ -1,6 +1,6 @@
 # 0006 AI agent identity
 
-Status: Working. First access review produced.
+Status: Working. Least-privilege guardrail tested on 2026-12-21.
 
 Problem: The lab's AI agent needs its own identity. It must not borrow a person's account, must have the least access that works, and must have a named human responsible for it.
 Options considered:
@@ -18,4 +18,11 @@ What broke: The first successful run read all 6 role assignments, but every name
 Fix: Added User.ReadBasic.All, the narrowest permission that exposes display names (basic profile fields only, not full profiles). It worked, so the broader User.Read.All was never needed. Fixed the grouping bug, and the agent now reports unreadable names as a finding instead of hiding them.
 Rollback: Delete the app registration, which also removes its service principal and consent. Remove the certificate from the Windows certificate store.
 Result: Agent signs in with its certificate (AppOnly), passes its permission self-check with exactly two read-only permissions, names all 6 role holders, and logs every step. Its first review flagged 4 Global Administrators against a lab limit of 3. The fourth is the personal account that created the tenant (see 0007).
+Guardrail test (2026-12-21): simulated permission creep to check that the agent stops itself.
+  1. Added the Microsoft Graph application permission User.Read.All (full user profiles) and granted admin consent.
+  2. Ran the agent. It refused: "Agent holds permissions beyond its allow-list: User.Read.All. Refusing to run."
+  3. The refusal was logged: action "permission-check", result "refused", detail "Unexpected: User.Read.All" (2026-12-21T22:39:59Z).
+  4. Revoked the consent and removed the permission. The next run completed normally, with no findings (`agent/reports/access-review-2026-12-21.md`).
+  Note: removing a permission from the app registration doesn't revoke consent already granted. Revoke the consent as well, or the app keeps the access.
+  Limit: the check runs inside the agent, so it protects against configuration creep, not against someone who can edit the script. Controlling who can grant permissions (PIM on admin roles) is the control on that side.
 Lesson: Least privilege is found by testing. The first permission set was too narrow to do the job, and the failure was visible in the output, not silent.

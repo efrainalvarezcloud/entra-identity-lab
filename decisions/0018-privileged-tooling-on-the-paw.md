@@ -12,7 +12,7 @@ Choice: work the way a production tenant would.
   - Production pattern noted for later: recurring exports usually run unattended under a dedicated app identity with a certificate, not a person.
 What broke:
   - Git hooks aren't copied by `git clone`, so the VM's copy had no redaction check until the pre-push hook was recreated there. Every clone needs the hook.
-  - CA002 was meant to get Global Reader at the same time as CA004, but the first re-export showed it still at 14 roles. Added and saved again.
+  - CA002 was meant to get Global Reader at the same time as CA004, but the first re-export showed it still at 14 roles. It was reported fixed, but the next exports failed with 403, so nothing verified it, and the first successful export (2026-12-21) still showed it missing. Added again, saved, and confirmed by a further export. A change isn't done until an export shows it.
   - The Conditional Access export returned 403 "Your account does not have access" with Global Reader active. Decoding the access token showed why: it was issued at 06:56, before Global Reader was activated at about 07:01, and its role list (the `wids` claim) held only the default user role. Windows' sign-in broker (WAM) kept handing PowerShell that cached token, and disconnecting didn't force a new one. The Conditional Access API checks the roles in the token, so it refused. A PIM activation only reaches a token issued after it, which happens once the old token expires (60 to 90 minutes) or after a fresh sign-in.
   - Lesson: activate the role first, then start the session. When a just-activated role is refused, check the token's issue time and roles before changing permissions.
 Rollback: Remove Global Reader from CA002 and CA004 and remove the eligible assignment in PIM.
