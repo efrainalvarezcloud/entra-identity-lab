@@ -6,7 +6,7 @@ Made-up identities only. No domains, IDs or passwords are stored here.
 
 | Account | Type | Role | Notes |
 | --- | --- | --- | --- |
-| Efrain Alvarez (personal account) | Tenant creator, billing owner | Billing Administrator (Global Administrator removed, see decision 0007) | Owns the Azure subscription and billing |
+| Efrain Alvarez (personal account) | Tenant creator, billing owner | No Entra directory role (Global Administrator removed, see decision 0007) | Owns the Azure subscription and billing |
 | labadmin | Cloud-only admin | Global Administrator, eligible through PIM (approval required, 2 hours). Global Reader, eligible through PIM (no approval, 4 hours) | Admin work only from the compliant VM (CA004). Global Reader for read-only work and exports |
 | ops-recovery-01 | Emergency access | Global Administrator, permanent | Excluded from Conditional Access |
 | ops-recovery-02 | Emergency access | Global Administrator, permanent | Excluded from Conditional Access |
