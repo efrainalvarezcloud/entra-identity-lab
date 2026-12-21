@@ -11,3 +11,6 @@ Open item: Confirm the trial's end date and that no paid P2 subscription exists.
 What broke:
 Rollback: Remove group license assignments in the Microsoft 365 admin center. Let the trial expire.
 Result:
+
+Billing check (2026-12-21): both trials are active with recurring billing off. Entra ID P2 ends 2027-01-17; Intune Plan 1 ends 2027-01-19.
+Planned wind-down before P2 ends (when P2 expires, eligible PIM assignments are removed, active time-bound ones become permanent, and Conditional Access policies can be deleted but not edited): export everything, turn off the compliant-device and risk policies, decide on security defaults, confirm no role is active and that a break-glass account can sign in.
