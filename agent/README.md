@@ -43,3 +43,9 @@ Agent holds permissions beyond its allow-list: User.Read.All. Refusing to run.
 ```
 
 After the consent was revoked and the permission removed, it ran normally again. Details in [decisions/0006](../decisions/0006-agent-identity.md).
+
+## AI summary with a local model
+
+Set `AI.Endpoint` to `http://localhost:11434/v1` and `AI.Model` to an Ollama model in `agent.config.json`, and set the `AGENT_AI_API_KEY` variable to any value. The summary is optional: if the call fails, the report is still written.
+
+Treat it as unverified. In the first run (llama3.2:3b) all three recommendations were wrong, including questioning why the break-glass accounts are permanent (see [decisions/0006](../decisions/0006-agent-identity.md)).

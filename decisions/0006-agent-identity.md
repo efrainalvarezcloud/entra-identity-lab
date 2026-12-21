@@ -25,4 +25,11 @@ Guardrail test (2026-12-21): simulated permission creep to check that the agent 
   4. Revoked the consent and removed the permission. The next run completed normally, with no findings (`agent/reports/access-review-2026-12-21.md`).
   Note: removing a permission from the app registration doesn't revoke consent already granted. Revoke the consent as well, or the app keeps the access.
   Limit: the check runs inside the agent, so it protects against configuration creep, not against someone who can edit the script. Controlling who can grant permissions (PIM on admin roles) is the control on that side.
+AI summary (2026-12-21): added with a local model (Ollama, llama3.2:3b on CPU), so role holder names never leave the PC.
+  - What broke: the model crashed on the GPU ("CUDA error: device kernel image is invalid"), and because the call wasn't handled, the whole review stopped without writing a report. Fixed by running the model on CPU, and by making the summary optional in code: a failed call is logged and the rule-based report is still written.
+  - The first summary's three recommendations were all wrong for this tenant (checked against the tables):
+      - Called the lab admin's Global Administrator and Global Reader "duplicates". They're separate, time-limited PIM activations for different tasks; having the reader role is what reduces use of Global Administrator.
+      - Questioned why the two recovery accounts are permanent. They're the break-glass accounts, permanent by design (0003). The model was never told that.
+      - Questioned whether Helpdesk Administrator suits Jordan Reyes. Jordan's role is eligible, not active, and the model was given no job titles to judge it.
+  - Conclusion: the rule-based findings are the source of truth. The summary is labelled unverified, a person decides, and the agent has no write access, so a wrong recommendation can't change anything. A better summary would need the context sent with the data (which accounts are break-glass, what eligible means).
 Lesson: Least privilege is found by testing. The first permission set was too narrow to do the job, and the failure was visible in the output, not silent.

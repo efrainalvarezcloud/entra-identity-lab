@@ -188,15 +188,21 @@ You cannot change anything; a human will decide.
 Role assignments:
 $dataLines
 "@
-            $body = @{
-                model    = $config.AI.Model
-                messages = @(@{ role = 'user'; content = $prompt })
-            } | ConvertTo-Json -Depth 5
-            $response = Invoke-RestMethod -Method Post -Uri ($config.AI.Endpoint.TrimEnd('/') + '/chat/completions') `
-                -Headers @{ Authorization = "Bearer $apiKey" } -ContentType 'application/json' `
-                -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
-            $aiSummary = $response.choices[0].message.content
-            Write-AgentLog -Action 'ai-summary' -Result 'ok' -Detail "model=$($config.AI.Model) chars_sent=$($prompt.Length)"
+            # The summary is optional. If the model fails, keep the rule-based report.
+            try {
+                $body = @{
+                    model    = $config.AI.Model
+                    messages = @(@{ role = 'user'; content = $prompt })
+                } | ConvertTo-Json -Depth 5
+                $response = Invoke-RestMethod -Method Post -Uri ($config.AI.Endpoint.TrimEnd('/') + '/chat/completions') `
+                    -Headers @{ Authorization = "Bearer $apiKey" } -ContentType 'application/json' `
+                    -Body ([System.Text.Encoding]::UTF8.GetBytes($body))
+                $aiSummary = $response.choices[0].message.content
+                Write-AgentLog -Action 'ai-summary' -Result 'ok' -Detail "model=$($config.AI.Model) chars_sent=$($prompt.Length)"
+            } catch {
+                Write-AgentLog -Action 'ai-summary' -Result 'failed' -Detail $_.Exception.Message
+                Write-Warning "AI summary failed; the report is written without it. $($_.Exception.Message)"
+            }
         }
     } else {
         Write-AgentLog -Action 'ai-summary' -Result 'skipped' -Detail 'Not configured or -NoAI'

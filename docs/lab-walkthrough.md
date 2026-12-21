@@ -10,7 +10,7 @@ This is the plain-language guide to the lab. Part 1 covers each phase: what "don
 | 2. Conditional Access | Done | Baseline policies On, break-glass proven excluded, risk policies in report-only, exported as code |
 | 3. PIM | Done | No one holds standing admin rights except the emergency accounts. Activation proven with approval |
 | 4. Intune | Done | A Windows VM is enrolled and compliant, BitLocker on, CA004 tested |
-| 5. AI agent | In progress | Own identity, least privilege, logging and a sponsor are done, and the guardrail is tested. An AI summary remains |
+| 5. AI agent | Done | Own identity, least privilege, tested guardrail, logging, sponsor and an optional local AI summary |
 | 6. Export as code | Done | Conditional Access and PIM settings exported and matching the decision records |
 
 ---
@@ -89,7 +89,7 @@ Every policy excludes `SG-BreakGlass`.
 
 **Done when:** the VM shows Compliant, BitLocker's recovery key is stored in Entra, and CA004 blocks a non-compliant browser but allows the VM.
 
-## Phase 5: AI agent (in progress)
+## Phase 5: AI agent (done)
 
 **Goal:** show that AI agents are identities and govern one the right way.
 
@@ -103,7 +103,9 @@ Every policy excludes `SG-BreakGlass`.
 
 **Guardrail proven (2026-12-21):** with an extra permission (User.Read.All) granted, the agent refused to run and logged the refusal. After consent was revoked, it ran normally (0006).
 
-**Done when:** an optional AI summary is added.
+**AI summary (2026-12-21):** added with a local model. Its first recommendations were all wrong, which is why it is labelled unverified and the agent can't change anything (0006).
+
+**Done when:** the summary works and the guardrail is proven. Done on 2026-12-21.
 
 ## Phase 6: Export as code (done)
 
