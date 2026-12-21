@@ -96,7 +96,8 @@
                                                           "role:SharePoint Administrator",
                                                           "role:User Administrator",
                                                           "role:Intune Administrator",
-                                                          "role:Global Reader"
+                                                          "role:Global Reader",
+                                                          "role:Billing Administrator"
                                                       ],
                                      "IncludeUsers":  [
 
@@ -131,7 +132,7 @@
                                          ]
                       },
     "Id":  "<ID>",
-    "ModifiedDateTime":  "\/Date(1797733984694)\/",
+    "ModifiedDateTime":  "\/Date(1797894326454)\/",
     "SessionControls":  {
                             "ApplicationEnforcedRestrictions":  {
                                                                     "IsEnabled":  null
