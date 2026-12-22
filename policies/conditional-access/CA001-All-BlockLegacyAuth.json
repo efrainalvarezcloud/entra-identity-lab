@@ -71,7 +71,7 @@
 
                                                       ],
                                      "ExcludeUsers":  [
-                                                          "user:Lab Admin"
+
                                                       ],
                                      "IncludeGroups":  [
 
@@ -118,7 +118,7 @@
                                          ]
                       },
     "Id":  "<ID>",
-    "ModifiedDateTime":  "\/Date(1797547635655)\/",
+    "ModifiedDateTime":  "\/Date(1797920324988)\/",
     "SessionControls":  {
                             "ApplicationEnforcedRestrictions":  {
                                                                     "IsEnabled":  null
