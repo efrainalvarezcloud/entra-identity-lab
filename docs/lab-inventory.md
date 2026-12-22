@@ -34,3 +34,4 @@ Made-up identities only. No domains, IDs or passwords are stored here.
 | SG-Lab-Admins | labadmin | Target for admin-only policies |
 | SG-BreakGlass | ops-recovery-01, ops-recovery-02 | Excluded from every Conditional Access policy |
 | SG-CA-Pilot | Dana, Kayla | First target for each new policy |
+| SG-Intune-Pilot | labadmin, Priya | Intune licensing, auto-enrollment and device policies |

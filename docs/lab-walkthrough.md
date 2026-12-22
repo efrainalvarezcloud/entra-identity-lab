@@ -154,7 +154,7 @@ All scripts are **read-only**. None of them change the tenant.
 - **What it is:** an export of each Conditional Access policy as JSON.
 - **Runs as:** you (delegated). It needs `Policy.Read.All`, plus permission to read group, user and role names so IDs can be swapped for names.
 - **Writes:** raw copies to `raw\conditional-access\` (ignored), and redacted copies to `policies/conditional-access/`. In the redacted copies, IDs become names like `group:SG-BreakGlass` or `role:Global Administrator`, and anything else becomes `<ID>`.
-- **Why it matters:** policies become readable, comparable and reviewable. A hiring manager can open CA002 and see exactly which 14 roles it covers and that break-glass is excluded.
+- **Why it matters:** policies become readable, comparable and reviewable. A hiring manager can open CA002 and see exactly which 15 roles it covers and that break-glass is excluded.
 - **Why Global Admin was activated first:** the first run needed admin consent for `Policy.Read.All`. Later runs use Global Reader, from the compliant VM (0018).
 
 ### `scripts/Export-PimSettings.ps1`
