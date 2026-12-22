@@ -14,6 +14,7 @@ What broke:
   - The role picker uses full role names. Shortened names didn't match, and look-alike roles (Global Reader, Global Secure Access Administrator, Authentication Policy Administrator) had to be skipped on purpose.
   - Checking sign-in logs as the Helpdesk Administrator test user returned 401 "Insufficient privileges." Helpdesk Administrator can't read sign-in logs (Reports Reader is the least-privileged role for that), which confirms the role is scoped to password resets.
   - Before the switch-over, the test user's sign-in showed "Security defaults" on the Conditional Access tab, and the new policies only appeared under Report-only.
+  - CA001 and CA006 also excluded the lab admin, although the records said only SG-BreakGlass. Found by reviewing the exports on 2026-12-21, removed, and confirmed by re-export.
 Rollback: Set CA001 and CA002 to Off or Report-only. To return to security defaults, delete all Conditional Access policies first (security defaults can't be enabled while any policy exists in any state), then enable it in Entra ID > Overview > Properties.
 Result:
   - Confirmed: CA001 and CA002 On. Security defaults disabled. Microsoft-managed policies: 0.

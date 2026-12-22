@@ -109,7 +109,7 @@ Every policy excludes `SG-BreakGlass`.
 
 ## Phase 6: Export as code (done)
 
-**Goal:** configuration that anyone can review, compare and rebuild, not just screenshots.
+**Goal:** configuration that anyone can review and compare, not just screenshots.
 
 **What was built:** an inventory export, the Conditional Access export, and the PIM settings export, each with redaction. Privileged reads run from the compliant VM with Global Reader, not Global Administrator (0018).
 

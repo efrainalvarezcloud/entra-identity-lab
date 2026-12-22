@@ -1,6 +1,6 @@
 # 0010 PIM: just-in-time Global Administrator
 
-Status: Global Administrator done for the lab admin. Helpdesk and User Administrator next.
+Status: Global Administrator done for the lab admin. Helpdesk and User Administrator followed in 0011.
 
 Problem: The lab admin held Global Administrator 24/7. A stolen session or token from that account would have full control of the tenant at any time.
 Choice: Global Administrator is eligible, not active, for the lab admin. Activation requires MFA and a justification, and is approved by a second person. It lasts at most 2 hours, then switches itself off.
