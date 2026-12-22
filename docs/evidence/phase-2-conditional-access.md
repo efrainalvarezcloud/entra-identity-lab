@@ -1,4 +1,4 @@
-# Phase 2 evidence: Conditional Access baseline
+﻿# Phase 2 evidence: Conditional Access baseline
 
 Source: Microsoft Entra admin center. Times in UTC. No IDs or domains recorded.
 
@@ -46,10 +46,10 @@ CA003-All-RequireMFA was created in report-only mode for SG-CA-Pilot only. The p
 | Lab admin, Global Administrator activated through PIM, Edge on the Intune-managed VM | CA004-Admins-RequireCompliantDevice: Report-only: Success | The VM passes the device check. It's the only compliant device in the tenant |
 | Same sign-in, CA005 and CA006 | Report-only: Not applied | Risk policies only trigger on a risky sign-in |
 | Lab admin before activating a role | CA004 not applied | Role-based policies only cover active assignments, so PIM activation brings the admin into scope |
-
-Before switching On, a review of the exported JSON found and fixed three scoping gaps: the lab admin was excluded, four device platforms were excluded, and Billing Administrator was included. See decision 0016.
-
 | Lab admin, Global Administrator active, InPrivate window on the unmanaged host, CA004 On (2026-12-19) | Blocked: "Device must comply with your organization's compliance requirements" | Enforcement works. An active admin can't use a device Intune doesn't manage |
 | Lab admin, same day, Edge on the VM | Intune admin center opens. Device shows Compliant, Corporate, Intune | The managed device is the only way in for admin work |
+
+Before switching On, a review of the exported JSON found and fixed two scoping gaps: the lab admin was excluded and four device platforms were excluded. See decision 0016.
+
 
 The block page screenshot shows the tenant domain, so it's kept out of the repo.
