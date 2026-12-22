@@ -1,51 +1,59 @@
-# Entra ID Identity Lab
+# Entra ID Identity & Endpoint Lab
 
-A personal Microsoft Entra ID lab built to practice identity governance end to end: users and groups, MFA, Conditional Access, Privileged Identity Management (PIM), Intune device compliance, and a small AI agent governed as its own identity.
+I built a separate Microsoft Entra ID tenant and secured it the way a production tenant would be: no standing admin access outside two emergency accounts, admin work only from a compliant device, and live settings exported to Git so they can be checked against what was intended.
 
-Everything here runs in a separate test tenant with made-up users. No employer or client tenants, data, scripts or credentials are used.
+**Skills shown:** Conditional Access · Privileged Identity Management (PIM) · Intune · Microsoft Graph PowerShell · workload identities
+
+## What I found and fixed
+
+| Result | Proof |
+| --- | --- |
+| **Caught configuration drift.** My records said two admin roles required a justification. The PIM export showed they didn't, and that both allowed permanent assignments. Fixed, then confirmed by re-export | [Drift](https://github.com/efrainalvarezcloud/entra-identity-lab/commit/0230b47) · [Fix 1](https://github.com/efrainalvarezcloud/entra-identity-lab/commit/872b5cd) · [Fix 2](https://github.com/efrainalvarezcloud/entra-identity-lab/commit/bddfb69) |
+| **Blocked admin access from an unmanaged PC.** The same admin was allowed on the Intune-compliant VM | [Test results](docs/evidence/phase-2-conditional-access.md) · [Policy export](policies/conditional-access/CA004-Admins-RequireCompliantDevice.json) |
+| **Removed an unneeded Global Administrator.** My access review script flagged a fourth one that Entra had assigned by default | [Before and after](https://github.com/efrainalvarezcloud/entra-identity-lab/commit/b52a703) · [Decision](decisions/0007-tenant-creator-role.md) |
+| **Diagnosed a 403 after PIM activation.** The cached token was issued before the role was active | [Decision](decisions/0018-privileged-tooling-on-the-paw.md) |
+
+## What's running
+
+| Area | Current state |
+| --- | --- |
+| Conditional Access | 4 policies enforced: block legacy authentication, MFA for admin roles, MFA for all users, compliant device for 16 admin roles. 2 risk-based policies in report-only |
+| PIM | Global Administrator needs MFA, a justification and approval, for up to 2 hours. Global Reader, Helpdesk and User Administrator need MFA and a justification, for up to 4 hours |
+| Intune | One Windows 11 VM: compliance policy, BitLocker with the recovery key in Entra, Windows security baseline ([evidence](docs/evidence/intune-device-status.md)) |
+| Access review agent | Read-only PowerShell with its own app identity and certificate. It refuses to run if it holds more than two approved Graph permissions |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    subgraph Tenant["Lab tenant (Entra ID)"]
-        Users["Test users<br/>IT / HR / Sales"] --> Groups["Security groups"]
-        Admin["Lab admin<br/>(PIM eligible)"] --> PIM["PIM<br/>just-in-time roles"]
-        BG["2 emergency access accounts<br/>(permanent, excluded from CA)"]
-        Groups --> CA["Conditional Access"]
-        PIM --> Roles["Entra roles"]
-        Agent["AI agent identity<br/>(read-only, named sponsor)"] --> Graph["Microsoft Graph<br/>read-only permissions"]
-    end
-    Device["Windows VM<br/>(Intune compliant)"] --> CA
-    CA --> Logs["Sign-in and audit logs"]
-    Agent --> AgentLog["Agent action log"]
+    Admin["Lab admin"] -->|"activates role"| PIM["PIM<br/>MFA, reason, approval"]
+    PIM --> CA["Conditional Access"]
+    VM["Windows 11 VM<br/>Intune compliant"] -->|"allowed"| CA
+    PC["Unmanaged PC"] -->|"blocked"| CA
+    CA --> Entra["Entra ID and Intune admin"]
+    Agent["Access review agent<br/>own identity, read-only"] --> Graph["Microsoft Graph"]
+    Graph --> Report["Report for a person to act on"]
 ```
 
-**Start here:** [docs/lab-walkthrough.md](docs/lab-walkthrough.md) explains every phase and script in plain language.
+## Limits
 
-## Progress
+- One admin, eight made-up users and one device. This shows design and testing, not scale.
+- Report-only periods were short because there are no real users. In production they would run until sign-in data showed no impact.
+- The compliant VM runs on an everyday PC. A production privileged access workstation needs a trusted host.
+- The agent's findings come from fixed rules. Its optional AI summary is labelled unverified: in the first run, all three of its recommendations were wrong.
+- The exports are redacted for review. They can't be imported to rebuild the tenant.
+- The lab runs on trial licenses that end in January 2027.
 
-| Phase | Topic | Status |
-| --- | --- | --- |
-| 1 | Entra basics: users, groups, break-glass, MFA | Done |
-| 2 | Conditional Access (report-only first) | Done: CA001 to CA004 On (CA004 requires a compliant device for admin roles), risk-based CA005 and CA006 report-only |
-| 3 | Privileged Identity Management | Done: all admin roles eligible through PIM; only break-glass is permanent |
-| 4 | Intune device compliance | Done: VM enrolled and compliant, BitLocker with the recovery key in Entra, security baseline applied with no conflicts, CA004 On |
-| 5 | AI agent with its own governed identity | Done: own identity, tested least-privilege guardrail, PIM-aware reviews, optional local AI summary (checked by a person) |
-| 6 | Export configuration with Microsoft Graph PowerShell | Done: inventory, Conditional Access and PIM settings exported. The exports caught real drift, now fixed |
+## Where to look next
 
-## Repo layout
-
-| Folder | What's in it |
+| Folder | Contents |
 | --- | --- |
-| `decisions/` | One short record per decision: problem, choice, what broke, rollback, result |
-| `docs/` | Lab inventory, plus `docs/evidence/` with log reviews that prove each step |
-| `policies/` | Redacted Conditional Access and PIM exports (JSON) |
-| `runbooks/` | Step-by-step procedures (break-glass use, PIM activation, agent kill switch) |
-| `scripts/` | Graph PowerShell export scripts and the pre-push redaction check |
-| `agent/` | Agent code, permission list, sponsor note, sample log |
+| [`docs/lab-walkthrough.md`](docs/lab-walkthrough.md) | Every phase explained in plain language |
+| [`decisions/`](decisions) | What I chose, what broke, and how to roll it back |
+| [`docs/evidence/`](docs/evidence) | Test results, log reviews and settings summaries |
+| [`policies/`](policies) | Redacted Conditional Access and PIM exports |
+| [`scripts/`](scripts) | Export scripts and the redaction check |
+| [`agent/`](agent) | Access review agent, its permissions and its reports |
+| [`runbooks/`](runbooks) | Break-glass procedure |
 
-## Rules for this repo
-
-- Only real, tested work is documented here. Anything blocked by licensing is recorded as blocked.
-- No tenant IDs, object IDs, domains, secrets, keys, tokens or real email addresses. Run `scripts/Check-Redaction.ps1` before every push.
+No employer or client tenants, data, scripts or credentials are used. Tenant IDs, object IDs, domains and secrets are kept out of this repo.
